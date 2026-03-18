@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  avatarUrl String?
+  createdAt DateTime @default(now())
+
+  progress UserProgress[]
+  choices  UserChoice[]
+  payments Payment[]
+}
+
+model Story {
+  id            String    @id @default(cuid())
+  title         String
+  description   String
+  coverImage    String
+  bannerImage   String?
+  type          String    // STANDARD or INTERACTIVE
+  genre         String    // ROMANCE, DRAMA, THRILLER, COMEDY
+  totalEpisodes Int
+  rating        Float     @default(0)
+  views         Int       @default(0)
+  featured      Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+
+  episodes Episode[]
+  progress UserProgress[]
+  payments Payment[]
+}
+
+model Episode {
+  id            String  @id @default(cuid())
+  storyId       String
+  episodeNumber Int
+  title         String
+  description   String?
+  thumbnailUrl  String?
+
+  story   Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  clips   Clip[]
+  choices Choice[]
+
+  userProgress UserProgress[] @relation("CurrentEpisode")
+  userChoices  UserChoice[]
+
+  @@unique([storyId, episodeNumber])
+}
+
+model Clip {
+  id           String @id @default(cuid())
+  episodeId    String
+  clipNumber   Int
+  videoUrl     String
+  thumbnailUrl String?
+  duration     Float  @default(6.0)
+  choicePath   String? // NULL for shared clips, "A" or "B" for choice-variant clips
+
+  episode Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([episodeId, clipNumber, choicePath])
+}
+
+model Choice {
+  id          String @id @default(cuid())
+  episodeId   String @unique
+  optionA     String
+  optionB     String
+  descriptionA String?
+  descriptionB String?
+
+  episode     Episode      @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  userChoices UserChoice[]
+}
+
+model UserProgress {
+  id                String   @id @default(cuid())
+  userId            String
+  storyId           String
+  currentEpisodeId  String?
+  completedEpisodes Int      @default(0)
+  unlockedUpTo      Int      @default(2) // first 2 episodes free
+  hasPaid           Boolean  @default(false)
+  paymentType       String?  // EPISODE_PACK or FULL_ACCESS
+  updatedAt         DateTime @updatedAt
+
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  story          Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  currentEpisode Episode? @relation("CurrentEpisode", fields: [currentEpisodeId], references: [id])
+
+  @@unique([userId, storyId])
+}
+
+model UserChoice {
+  id             String @id @default(cuid())
+  userId         String
+  episodeId      String
+  choiceId       String
+  selectedOption String // "A" or "B"
+  createdAt      DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episode Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  choice  Choice  @relation(fields: [choiceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, episodeId])
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  userId      String
+  storyId     String
+  amount      Int
+  currency    String   @default("INR")
+  paymentType String   // EPISODE_PACK (Rs 50) or FULL_ACCESS (Rs 300)
+  status      String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  createdAt   DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  story Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+}
