@@ -16,9 +16,6 @@ export async function GET(
   const fullPath = path.join("/");
 
   let genre = "default";
-  const title = decodeURIComponent(
-    fullPath.replace(/\.(jpg|png|svg)$/, "").replace(/-/g, " ")
-  );
 
   for (const g of Object.keys(genreColors)) {
     if (fullPath.toLowerCase().includes(g)) {

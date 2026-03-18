@@ -89,7 +89,6 @@ export function StoryDetailClient({
   );
 
   const nextEpisode = currentProgress.completedEpisodes + 1;
-  const canContinue = nextEpisode <= story.totalEpisodes;
 
   const handleWatch = () => {
     const ep = Math.min(nextEpisode, story.totalEpisodes);
