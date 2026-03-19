@@ -21,11 +21,10 @@ function formatViews(views: number): string {
   return views.toString();
 }
 
-const genreColors: Record<string, string> = {
-  ROMANCE: "from-pink-600/80 to-rose-500/80",
-  THRILLER: "from-violet-600/80 to-purple-500/80",
-  COMEDY: "from-amber-500/80 to-yellow-400/80",
-  DRAMA: "from-blue-600/80 to-cyan-500/80",
+const sizeMap = {
+  small: "story-card-sm",
+  medium: "story-card-md",
+  large: "story-card-lg",
 };
 
 export function StoryCard({
@@ -39,63 +38,56 @@ export function StoryCard({
   views,
   size = "medium",
 }: StoryCardProps) {
-  const sizeClasses = {
-    small: "w-32 h-48",
-    medium: "w-40 h-56",
-    large: "w-48 h-64",
-  };
-
   return (
-    <Link href={`/story/${id}`} className="group flex-shrink-0">
-      <div
-        className={`${sizeClasses[size]} relative overflow-hidden rounded-xl bg-card-bg transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:shadow-accent/10`}
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url(${coverImage})`,
-            backgroundColor: "#2a2a2a",
-          }}
-        />
+    <Link
+      href={`/story/${id}`}
+      className={`${sizeMap[size]} relative flex-shrink-0 rounded-lg overflow-hidden cursor-pointer group`}
+    >
+      <img
+        src={coverImage}
+        alt={title}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
 
-        <div className="gradient-overlay absolute inset-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
 
-        <div className="absolute top-2 left-2 flex gap-1.5">
-          {type === "INTERACTIVE" && (
-            <span className="pulse-glow flex items-center gap-1 rounded-full bg-accent/90 px-2 py-0.5 text-[10px] font-bold text-white">
-              <Sparkles size={10} />
-              INTERACTIVE
-            </span>
-          )}
-        </div>
+      <div className="absolute top-2 left-2 flex gap-1">
+        {type === "INTERACTIVE" && (
+          <span className="bg-primary text-primary-foreground text-[10px] font-display font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+            <Sparkles className="w-3 h-3" />
+            INTERACTIVE
+          </span>
+        )}
+      </div>
 
-        <div className="absolute right-2 top-2">
-          <span
-            className={`rounded-full bg-gradient-to-r ${genreColors[genre] || "from-gray-600/80 to-gray-500/80"} px-2 py-0.5 text-[10px] font-semibold text-white`}
-          >
-            {genre}
+      <div className="absolute top-2 right-2">
+        <span className="bg-secondary text-secondary-foreground font-display text-xs capitalize rounded-full px-2 py-0.5">
+          {genre.toLowerCase()}
+        </span>
+      </div>
+
+      <div className="absolute bottom-0 left-0 right-0 p-2">
+        <h3 className="font-display font-bold text-foreground text-sm leading-tight truncate">
+          {title}
+        </h3>
+        <div className="flex items-center gap-1 mt-0.5">
+          <span className="text-muted-foreground text-[10px] font-body">
+            ⭐ {rating.toFixed(1)}
+          </span>
+          <span className="text-muted-foreground text-[10px]">·</span>
+          <span className="text-muted-foreground text-[10px] font-body">
+            {totalEpisodes} Eps
+          </span>
+          <span className="text-muted-foreground text-[10px]">·</span>
+          <span className="text-muted-foreground text-[10px] font-body">
+            {formatViews(views)}
           </span>
         </div>
+      </div>
 
-        <div className="absolute bottom-0 left-0 right-0 p-3">
-          <h3 className="text-sm font-bold text-white line-clamp-2 leading-tight">
-            {title}
-          </h3>
-          <div className="mt-1 flex items-center gap-2 text-[10px] text-gray-300">
-            <span className="flex items-center gap-0.5">
-              ⭐ {rating.toFixed(1)}
-            </span>
-            <span>•</span>
-            <span>{totalEpisodes} Eps</span>
-            <span>•</span>
-            <span>{formatViews(views)} views</span>
-          </div>
-        </div>
-
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/90 shadow-lg">
-            <Play size={20} fill="white" className="text-white ml-0.5" />
-          </div>
+      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center">
+          <Play className="w-5 h-5 text-primary-foreground fill-primary-foreground ml-0.5" />
         </div>
       </div>
     </Link>

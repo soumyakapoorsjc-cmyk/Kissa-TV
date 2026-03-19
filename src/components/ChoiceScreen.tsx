@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Clock } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 interface ChoiceScreenProps {
   optionA: string;
@@ -20,9 +20,8 @@ export function ChoiceScreen({
   episodeNumber,
   onChoice,
 }: ChoiceScreenProps) {
-  const [hoveredChoice, setHoveredChoice] = useState<"A" | "B" | null>(null);
-  const [countdown, setCountdown] = useState(15);
   const [selected, setSelected] = useState<"A" | "B" | null>(null);
+  const [countdown, setCountdown] = useState(15);
 
   useState(() => {
     const timer = setInterval(() => {
@@ -49,108 +48,124 @@ export function ChoiceScreen({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95">
-      <div className="w-full max-w-lg px-6">
-        <div className="mb-2 flex items-center justify-center gap-2">
-          <Sparkles className="text-accent" size={20} />
-          <span className="text-sm font-bold text-accent uppercase tracking-wider">
-            Your Choice
-          </span>
-          <Sparkles className="text-accent" size={20} />
+    <div className="fixed inset-0 bg-background z-50 flex flex-col">
+      <div className="flex-1 flex flex-col items-center justify-center px-6">
+        <div className="text-center mb-6">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Sparkles className="w-5 h-5 text-primary" />
+            <span className="text-accent text-xs font-display font-bold uppercase tracking-wider">
+              Your Choice
+            </span>
+            <Sparkles className="w-5 h-5 text-primary" />
+          </div>
+
+          <h2 className="font-display font-extrabold text-foreground text-2xl">
+            What happens next?
+          </h2>
+          <p className="text-muted-foreground font-body text-sm mt-1">
+            Episode {episodeNumber} complete — choose to continue
+          </p>
         </div>
 
-        <h2 className="mb-2 text-center text-2xl font-extrabold text-white">
-          What happens next?
-        </h2>
-        <p className="mb-8 text-center text-sm text-gray-400">
-          Episode {episodeNumber} complete — choose to continue
-        </p>
-
-        <div className="mb-6 flex items-center justify-center gap-2">
-          <Clock size={14} className="text-amber-400" />
-          <span
-            className={`text-sm font-mono font-bold ${countdown <= 5 ? "text-red-400" : "text-amber-400"}`}
-          >
-            {countdown}s
-          </span>
-          <div className="h-1.5 w-32 rounded-full bg-white/10 overflow-hidden">
+        {/* Timer */}
+        <div className="w-full max-w-sm mb-6">
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-muted-foreground text-xs font-body">
+              Auto-select in
+            </span>
+            <span
+              className={`font-display font-bold text-sm ${countdown <= 5 ? "text-destructive" : "text-foreground"}`}
+            >
+              {countdown}s
+            </span>
+          </div>
+          <div className="w-full h-1 bg-foreground/10 rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full bg-accent transition-all duration-1000"
-              style={{ width: `${(countdown / 15) * 100}%` }}
+              className="h-full bg-primary rounded-full animate-timer-shrink"
+              style={
+                { "--timer-duration": "15s" } as React.CSSProperties
+              }
             />
           </div>
         </div>
 
-        <div className="space-y-4">
+        {/* Choice cards */}
+        <div className="w-full max-w-sm space-y-3">
           <button
             onClick={() => handleSelect("A")}
-            onMouseEnter={() => setHoveredChoice("A")}
-            onMouseLeave={() => setHoveredChoice(null)}
             disabled={!!selected}
-            className={`choice-card w-full rounded-2xl border-2 p-5 text-left transition-all ${
+            className={`w-full glass-choice rounded-xl px-5 py-4 text-left transition-all hover:scale-[1.02] active:scale-[0.98] ${
               selected === "A"
-                ? "border-accent bg-accent/20 scale-[1.02]"
+                ? "!bg-primary/20 !border-primary scale-[1.02]"
                 : selected === "B"
-                  ? "border-border/30 bg-card-bg/50 opacity-40"
-                  : hoveredChoice === "A"
-                    ? "border-accent/60 bg-accent/10"
-                    : "border-border bg-card-bg hover:border-accent/40"
+                  ? "opacity-40"
+                  : ""
             }`}
           >
             <div className="flex items-start gap-4">
               <div
-                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${
-                  selected === "A" || hoveredChoice === "A"
-                    ? "bg-accent text-white"
-                    : "bg-white/10 text-white"
+                className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  selected === "A" ? "bg-primary" : "bg-secondary"
                 }`}
               >
-                A
+                <span
+                  className={`font-display font-extrabold text-lg ${selected === "A" ? "text-primary-foreground" : "text-foreground"}`}
+                >
+                  A
+                </span>
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">{optionA}</h3>
+                <h3 className="font-display font-bold text-foreground text-base">
+                  {optionA}
+                </h3>
                 {descriptionA && (
-                  <p className="mt-1 text-sm text-gray-400">{descriptionA}</p>
+                  <p className="text-muted-foreground font-body text-xs mt-1 line-clamp-2">
+                    {descriptionA}
+                  </p>
                 )}
               </div>
             </div>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 px-4">
             <div className="h-px flex-1 bg-border" />
-            <span className="text-xs font-bold text-muted">OR</span>
+            <span className="text-muted-foreground text-[10px] font-display font-bold">
+              OR
+            </span>
             <div className="h-px flex-1 bg-border" />
           </div>
 
           <button
             onClick={() => handleSelect("B")}
-            onMouseEnter={() => setHoveredChoice("B")}
-            onMouseLeave={() => setHoveredChoice(null)}
             disabled={!!selected}
-            className={`choice-card w-full rounded-2xl border-2 p-5 text-left transition-all ${
+            className={`w-full glass-choice rounded-xl px-5 py-4 text-left transition-all hover:scale-[1.02] active:scale-[0.98] ${
               selected === "B"
-                ? "border-accent bg-accent/20 scale-[1.02]"
+                ? "!bg-primary/20 !border-primary scale-[1.02]"
                 : selected === "A"
-                  ? "border-border/30 bg-card-bg/50 opacity-40"
-                  : hoveredChoice === "B"
-                    ? "border-accent/60 bg-accent/10"
-                    : "border-border bg-card-bg hover:border-accent/40"
+                  ? "opacity-40"
+                  : ""
             }`}
           >
             <div className="flex items-start gap-4">
               <div
-                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-lg font-extrabold ${
-                  selected === "B" || hoveredChoice === "B"
-                    ? "bg-accent text-white"
-                    : "bg-white/10 text-white"
+                className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  selected === "B" ? "bg-primary" : "bg-secondary"
                 }`}
               >
-                B
+                <span
+                  className={`font-display font-extrabold text-lg ${selected === "B" ? "text-primary-foreground" : "text-foreground"}`}
+                >
+                  B
+                </span>
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">{optionB}</h3>
+                <h3 className="font-display font-bold text-foreground text-base">
+                  {optionB}
+                </h3>
                 {descriptionB && (
-                  <p className="mt-1 text-sm text-gray-400">{descriptionB}</p>
+                  <p className="text-muted-foreground font-body text-xs mt-1 line-clamp-2">
+                    {descriptionB}
+                  </p>
                 )}
               </div>
             </div>
@@ -159,9 +174,11 @@ export function ChoiceScreen({
 
         {selected && (
           <div className="mt-6 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-4 py-2 text-sm font-semibold text-accent">
-              <Sparkles size={14} />
-              Loading your path...
+            <div className="inline-flex items-center gap-2 bg-primary/20 px-4 py-2 rounded-full">
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span className="font-display font-bold text-primary text-sm">
+                Loading your path...
+              </span>
             </div>
           </div>
         )}

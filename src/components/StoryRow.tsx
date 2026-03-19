@@ -31,19 +31,21 @@ export function StoryRow({
   if (stories.length === 0) return null;
 
   return (
-    <section className="mb-8">
-      <div className="mb-3 flex items-center justify-between px-4">
-        <h2 className="text-lg font-bold text-white">{title}</h2>
+    <section className="mb-6">
+      <div className="flex items-center justify-between px-4 pt-4 pb-2">
+        <h2 className="font-display font-bold text-foreground text-lg">
+          {title}
+        </h2>
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="flex items-center gap-0.5 text-sm text-accent hover:text-accent-light transition-colors"
+            className="flex items-center gap-1 text-accent text-sm font-body"
           >
-            See All <ChevronRight size={16} />
+            See All <ChevronRight className="w-4 h-4" />
           </Link>
         )}
       </div>
-      <div className="hide-scrollbar flex gap-3 overflow-x-auto px-4">
+      <div className="flex gap-3 overflow-x-auto px-4 pb-2 hide-scrollbar">
         {stories.map((story) => (
           <StoryCard key={story.id} {...story} size={size} />
         ))}

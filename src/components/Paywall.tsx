@@ -42,101 +42,112 @@ export function Paywall({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center">
-      <div className="w-full max-w-md rounded-t-3xl bg-surface p-6 sm:rounded-3xl">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white">Unlock Full Story</h2>
+    <>
+      <div
+        className="fixed inset-0 bg-background/80 z-40"
+        onClick={onClose}
+      />
+
+      <div className="fixed bottom-0 left-0 right-0 z-50 glass-effect rounded-t-2xl p-6 max-w-lg mx-auto">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-display font-extrabold text-foreground text-xl">
+            Unlock Full Story
+          </h2>
           <button
             onClick={onClose}
-            className="rounded-full bg-white/10 p-2 text-gray-400 hover:text-white transition-colors"
+            className="p-2 glass-effect rounded-full text-muted-foreground hover:text-foreground"
           >
-            <X size={18} />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="mb-6 text-sm text-gray-400">
+        <p className="text-muted-foreground font-body text-sm mb-4">
           You&apos;ve enjoyed the free episodes of{" "}
-          <span className="font-semibold text-white">{storyTitle}</span>.
-          Continue watching by choosing a plan:
+          <span className="text-foreground font-display font-semibold">
+            {storyTitle}
+          </span>
+          . Choose a plan to continue:
         </p>
 
-        <div className="mb-6 space-y-3">
+        <div className="space-y-3 mb-4">
           <button
             onClick={() => setSelectedPlan("EPISODE_PACK")}
-            className={`w-full rounded-2xl border-2 p-4 text-left transition-all ${
+            className={`w-full rounded-xl p-4 text-left bg-secondary border border-border transition-all hover:scale-[1.02] active:scale-[0.98] hover:border-primary/50 ${
               selectedPlan === "EPISODE_PACK"
-                ? "border-accent bg-accent/10"
-                : "border-border bg-card-bg hover:border-border/80"
+                ? "!border-primary bg-primary/10"
+                : ""
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
-                  className={`rounded-xl p-2 ${selectedPlan === "EPISODE_PACK" ? "bg-accent/20" : "bg-white/10"}`}
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                    selectedPlan === "EPISODE_PACK"
+                      ? "bg-primary/20"
+                      : "bg-muted"
+                  }`}
                 >
                   <Zap
-                    size={20}
-                    className={
-                      selectedPlan === "EPISODE_PACK"
-                        ? "text-accent"
-                        : "text-gray-400"
-                    }
+                    className={`w-5 h-5 ${selectedPlan === "EPISODE_PACK" ? "text-primary" : "text-muted-foreground"}`}
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white">Episode Pack</h3>
-                  <p className="text-xs text-gray-400">
+                  <h3 className="font-display font-bold text-foreground text-sm">
+                    Episode Pack
+                  </h3>
+                  <p className="text-muted-foreground text-[10px] font-body">
                     Unlock next batch of episodes
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-extrabold text-white">₹50</span>
-                <p className="text-[10px] text-gray-500">one-time</p>
+                <span className="font-display font-extrabold text-foreground text-2xl">
+                  ₹50
+                </span>
               </div>
             </div>
           </button>
 
           <button
             onClick={() => setSelectedPlan("FULL_ACCESS")}
-            className={`relative w-full rounded-2xl border-2 p-4 text-left transition-all ${
+            className={`w-full relative rounded-xl p-4 text-left transition-all hover:scale-[1.02] active:scale-[0.98] ${
               selectedPlan === "FULL_ACCESS"
-                ? "border-accent bg-accent/10"
-                : "border-border bg-card-bg hover:border-border/80"
+                ? "bg-primary/10 border border-primary"
+                : "bg-secondary border border-border hover:border-primary/50"
             }`}
           >
-            <div className="absolute -top-2.5 right-4 rounded-full bg-accent px-3 py-0.5 text-[10px] font-bold text-white">
+            <span className="absolute -top-2 right-3 bg-primary text-primary-foreground text-[10px] font-display font-bold px-2 py-0.5 rounded-full">
               BEST VALUE
-            </div>
+            </span>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
-                  className={`rounded-xl p-2 ${selectedPlan === "FULL_ACCESS" ? "bg-accent/20" : "bg-white/10"}`}
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                    selectedPlan === "FULL_ACCESS"
+                      ? "bg-primary/20"
+                      : "bg-muted"
+                  }`}
                 >
                   <Crown
-                    size={20}
-                    className={
-                      selectedPlan === "FULL_ACCESS"
-                        ? "text-accent"
-                        : "text-gray-400"
-                    }
+                    className={`w-5 h-5 ${selectedPlan === "FULL_ACCESS" ? "text-primary" : "text-muted-foreground"}`}
                   />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white">Full Access</h3>
-                  <p className="text-xs text-gray-400">
+                  <h3 className="font-display font-bold text-foreground text-sm">
+                    Full Access
+                  </h3>
+                  <p className="text-muted-foreground text-[10px] font-body">
                     All episodes, unlimited replay
                   </p>
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-extrabold text-white">
+                <span className="font-display font-extrabold text-foreground text-2xl">
                   ₹300
                 </span>
-                <p className="text-[10px] text-gray-500">one-time</p>
               </div>
             </div>
-            <div className="mt-3 space-y-1.5">
+            <div className="mt-3 grid gap-1">
               {[
                 "All episodes unlocked",
                 "No interruptions",
@@ -144,9 +155,9 @@ export function Paywall({
               ].map((feature) => (
                 <div
                   key={feature}
-                  className="flex items-center gap-2 text-xs text-gray-300"
+                  className="flex items-center gap-2 text-muted-foreground text-xs font-body"
                 >
-                  <Check size={12} className="text-green-400" />
+                  <Check className="w-3 h-3 text-green-400" />
                   {feature}
                 </div>
               ))}
@@ -157,17 +168,17 @@ export function Paywall({
         <button
           onClick={handlePurchase}
           disabled={processing}
-          className="w-full rounded-2xl bg-accent py-4 text-sm font-bold text-white transition-all hover:bg-accent-light disabled:opacity-50 shadow-lg shadow-accent/30"
+          className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-base flex items-center justify-center gap-2 animate-pulse-glow disabled:opacity-50"
         >
           {processing
             ? "Processing..."
-            : `Pay ₹${selectedPlan === "FULL_ACCESS" ? "300" : "50"} & Continue Watching`}
+            : `Pay ₹${selectedPlan === "FULL_ACCESS" ? "300" : "50"} & Continue`}
         </button>
 
-        <p className="mt-3 text-center text-[10px] text-gray-500">
+        <p className="text-center text-muted-foreground/50 text-xs font-body mt-4">
           Secure payment · Instant access · No subscription
         </p>
       </div>
-    </div>
+    </>
   );
 }

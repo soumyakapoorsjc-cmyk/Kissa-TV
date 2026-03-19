@@ -64,22 +64,24 @@ export function ProfileClient({
   const totalSpent = payments.reduce((sum, p) => sum + p.amount, 0);
 
   return (
-    <div className="min-h-screen bg-background pt-4">
-      <header className="px-4 pb-6">
-        <h1 className="text-2xl font-extrabold text-white">Profile</h1>
+    <div className="min-h-screen bg-background pb-20">
+      <header className="px-4 pt-4 pb-4">
+        <h1 className="font-display font-extrabold text-foreground text-2xl">
+          Profile
+        </h1>
       </header>
 
       {/* User card */}
-      <div className="mx-4 mb-6 rounded-2xl bg-card-bg p-5 border border-border">
+      <div className="mx-4 mb-6 rounded-xl bg-secondary border border-border p-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/20">
-            <User size={28} className="text-accent" />
+          <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
+            <User className="w-8 h-8 text-primary" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="font-display font-bold text-foreground text-lg">
               {user?.name || "Guest User"}
             </h2>
-            <p className="text-sm text-gray-400">
+            <p className="text-muted-foreground font-body text-sm">
               {user?.email || "Sign in to save progress"}
             </p>
           </div>
@@ -99,7 +101,7 @@ export function ProfileClient({
             icon: Sparkles,
             value: totalChoices,
             label: "Choices Made",
-            color: "text-accent",
+            color: "text-primary",
           },
           {
             icon: BookOpen,
@@ -110,11 +112,15 @@ export function ProfileClient({
         ].map(({ icon: Icon, value, label, color }) => (
           <div
             key={label}
-            className="rounded-xl bg-card-bg p-4 text-center border border-border"
+            className="rounded-xl bg-secondary border border-border p-4 text-center"
           >
-            <Icon size={20} className={`mx-auto mb-1 ${color}`} />
-            <p className="text-lg font-bold text-white">{value}</p>
-            <p className="text-[10px] text-gray-500">{label}</p>
+            <Icon className={`w-5 h-5 mx-auto mb-1 ${color}`} />
+            <p className="font-display font-extrabold text-foreground text-lg">
+              {value}
+            </p>
+            <p className="text-muted-foreground text-[10px] font-body">
+              {label}
+            </p>
           </div>
         ))}
       </div>
@@ -122,7 +128,7 @@ export function ProfileClient({
       {/* Continue watching */}
       {progress.length > 0 && (
         <div className="mx-4 mb-6">
-          <h3 className="mb-3 text-sm font-bold text-white">
+          <h3 className="font-display font-bold text-foreground text-base mb-3">
             Continue Watching
           </h3>
           <div className="space-y-2">
@@ -132,40 +138,37 @@ export function ProfileClient({
                 <Link
                   key={p.id}
                   href={`/story/${p.story.id}`}
-                  className="flex items-center gap-3 rounded-xl bg-card-bg p-3 transition-all hover:bg-card-hover"
+                  className="w-full flex items-center gap-3 p-3 rounded-lg transition-colors bg-secondary hover:bg-muted"
                 >
                   <div
-                    className="h-14 w-10 flex-shrink-0 rounded-lg bg-cover bg-center"
+                    className="h-14 w-10 flex-shrink-0 rounded-lg bg-cover bg-center overflow-hidden"
                     style={{
                       backgroundImage: `url(${p.story.coverImage})`,
-                      backgroundColor: "#2a2a2a",
+                      backgroundColor: "hsl(var(--muted))",
                     }}
                   />
-                  <div className="min-w-0 flex-1">
+                  <div className="text-left flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <h4 className="text-sm font-semibold text-white truncate">
+                      <h4 className="font-display font-bold text-foreground text-sm truncate">
                         {p.story.title}
                       </h4>
                       {p.story.type === "INTERACTIVE" && (
-                        <Sparkles
-                          size={12}
-                          className="text-accent flex-shrink-0"
-                        />
+                        <Sparkles className="w-3 h-3 text-primary flex-shrink-0" />
                       )}
                     </div>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-muted-foreground text-[10px] font-body">
                       Ep {p.completedEpisodes + 1} of {p.story.totalEpisodes}
                     </p>
-                    <div className="mt-1 h-1 rounded-full bg-white/10 overflow-hidden">
+                    <div className="w-full h-1 bg-foreground/10 rounded-full mt-1 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-accent"
+                        className="h-full bg-primary rounded-full"
                         style={{
                           width: `${(p.completedEpisodes / p.story.totalEpisodes) * 100}%`,
                         }}
                       />
                     </div>
                   </div>
-                  <ChevronRight size={18} className="text-gray-500" />
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 </Link>
               ))}
           </div>
@@ -175,35 +178,37 @@ export function ProfileClient({
       {/* Payment history */}
       {payments.length > 0 && (
         <div className="mx-4 mb-6">
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
-            <CreditCard size={16} className="text-green-400" />
+          <h3 className="font-display font-bold text-foreground text-base mb-3 flex items-center gap-2">
+            <CreditCard className="w-4 h-4 text-green-400" />
             Purchase History
           </h3>
           <div className="space-y-2">
             {payments.map((payment) => (
               <div
                 key={payment.id}
-                className="flex items-center justify-between rounded-xl bg-card-bg p-3 border border-border"
+                className="flex items-center justify-between rounded-xl bg-secondary border border-border p-3"
               >
                 <div>
-                  <p className="text-sm font-medium text-white">
+                  <p className="font-display font-semibold text-foreground text-sm">
                     {payment.story.title}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-muted-foreground text-[10px] font-body">
                     {payment.paymentType === "FULL_ACCESS"
                       ? "Full Access"
                       : "Episode Pack"}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-green-400">
+                <span className="font-display font-bold text-green-400 text-sm">
                   ₹{payment.amount}
                 </span>
               </div>
             ))}
-            <div className="rounded-xl bg-card-bg p-3 border border-border text-center">
-              <p className="text-xs text-gray-500">
+            <div className="rounded-xl bg-secondary border border-border p-3 text-center">
+              <p className="text-muted-foreground text-xs font-body">
                 Total Spent:{" "}
-                <span className="font-bold text-white">₹{totalSpent}</span>
+                <span className="font-display font-bold text-foreground">
+                  ₹{totalSpent}
+                </span>
               </p>
             </div>
           </div>
@@ -220,19 +225,19 @@ export function ProfileClient({
           <Link
             key={label}
             href={href}
-            className="flex items-center gap-3 border-b border-border py-4 transition-colors hover:text-accent"
+            className="flex items-center gap-3 border-b border-border py-4 transition-colors hover:text-primary"
           >
-            <Icon size={18} className="text-gray-400" />
-            <span className="flex-1 text-sm text-gray-300">{label}</span>
-            <ChevronRight size={16} className="text-gray-600" />
+            <Icon className="w-5 h-5 text-muted-foreground" />
+            <span className="flex-1 text-foreground font-body text-sm">
+              {label}
+            </span>
+            <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </Link>
         ))}
       </div>
 
-      <div className="px-4 pb-8 text-center">
-        <p className="text-xs text-gray-600">
-          Kissa<span className="text-accent">TV</span> v1.0 · Made with ❤️
-        </p>
+      <div className="text-center text-muted-foreground/50 text-xs font-body mt-4 pb-4">
+        Kissa<span className="text-primary">TV</span> v1.0 · Made with ❤️
       </div>
     </div>
   );

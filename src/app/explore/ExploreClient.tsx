@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { GenreFilter } from "@/components/GenreFilter";
 import { StoryCard } from "@/components/StoryCard";
-import { Sparkles, Film } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 interface Story {
   id: string;
@@ -36,58 +36,58 @@ export function ExploreClient({ stories, initialGenre, initialType }: Props) {
   }, [stories, selectedGenre, selectedType]);
 
   return (
-    <div className="min-h-screen bg-background pt-4">
-      <header className="px-4 pb-2">
-        <h1 className="text-2xl font-extrabold text-white">Explore</h1>
-        <p className="text-sm text-gray-400">
+    <div className="min-h-screen bg-background pb-20">
+      <header className="px-4 pt-4 pb-2">
+        <h1 className="font-display font-extrabold text-foreground text-2xl">
+          Explore
+        </h1>
+        <p className="text-muted-foreground font-body text-sm">
           Discover stories across all genres
         </p>
       </header>
 
       {/* Type filter */}
-      <div className="flex gap-2 px-4 py-2">
+      <div className="flex gap-2 overflow-x-auto px-4 py-3 hide-scrollbar">
         {[
-          { id: "ALL", label: "All", icon: null },
-          { id: "INTERACTIVE", label: "Interactive", icon: Sparkles },
-          { id: "STANDARD", label: "Series", icon: Film },
-        ].map(({ id, label, icon: Icon }) => (
+          { id: "ALL", label: "All" },
+          { id: "INTERACTIVE", label: "Interactive" },
+          { id: "STANDARD", label: "Series" },
+        ].map(({ id, label }) => (
           <button
             key={id}
             onClick={() => setSelectedType(id)}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all ${
+            className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-body font-medium transition-all flex items-center gap-1.5 ${
               selectedType === id
-                ? "bg-accent text-white shadow-lg shadow-accent/30"
-                : "bg-card-bg text-gray-400 hover:text-white"
+                ? "bg-primary text-primary-foreground"
+                : "bg-secondary text-secondary-foreground hover:bg-muted"
             }`}
           >
-            {Icon && <Icon size={14} />}
+            {id === "INTERACTIVE" && <Sparkles className="w-3 h-3" />}
             {label}
           </button>
         ))}
       </div>
 
-      {/* Genre filter */}
       <GenreFilter selected={selectedGenre} onChange={setSelectedGenre} />
 
-      {/* Story grid */}
       <div className="px-4 py-4">
-        <p className="mb-3 text-sm text-gray-500">
+        <p className="text-muted-foreground text-xs font-body mb-3">
           {filteredStories.length} stories found
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {filteredStories.map((story) => (
-            <div key={story.id} className="w-full">
-              <StoryCard {...story} size="large" />
-            </div>
+            <StoryCard key={story.id} {...story} size="large" />
           ))}
         </div>
 
         {filteredStories.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="mb-4 text-5xl">🔍</div>
-            <h3 className="text-lg font-bold text-white">No stories found</h3>
-            <p className="text-sm text-gray-400">
-              Try changing your filters to discover more stories
+            <div className="mb-4 text-4xl font-bold">🔍</div>
+            <h3 className="font-display font-bold text-foreground text-lg">
+              No stories found
+            </h3>
+            <p className="text-muted-foreground font-body text-sm mt-1">
+              Try changing your filters
             </p>
           </div>
         )}

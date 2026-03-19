@@ -2,7 +2,7 @@
 
 import { FeaturedBanner } from "@/components/FeaturedBanner";
 import { StoryRow } from "@/components/StoryRow";
-import { Sparkles, Film } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 interface Story {
   id: string;
@@ -38,19 +38,17 @@ export function HomeClient({
   drama,
 }: HomeClientProps) {
   return (
-    <div>
+    <div className="min-h-screen bg-background pb-20">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-30 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="flex items-center justify-between px-4 py-3">
-          <h1 className="text-xl font-extrabold text-white">
-            Kissa<span className="text-accent">TV</span>
+      <header className="fixed top-0 left-0 right-0 z-30 glass-effect border-b border-border/50">
+        <div className="flex items-center justify-between px-4 pt-4 pb-2 max-w-lg mx-auto">
+          <h1 className="font-display font-extrabold text-foreground text-xl">
+            Kissa<span className="text-primary">TV</span>
           </h1>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 rounded-full bg-accent/20 px-3 py-1 text-xs font-bold text-accent">
-              <Sparkles size={12} />
-              Interactive
-            </span>
-          </div>
+          <span className="bg-primary text-primary-foreground text-[10px] font-display font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+            <Sparkles className="w-3 h-3" />
+            Interactive
+          </span>
         </div>
       </header>
 
@@ -60,64 +58,65 @@ export function HomeClient({
       </div>
 
       {/* Content rows */}
-      <div className="mt-6">
-        <StoryRow
-          title="🔥 Interactive Stories"
-          stories={interactive}
-          viewAllHref="/explore?type=INTERACTIVE"
-          size="large"
-        />
+      <StoryRow
+        title="🔥 Interactive Stories"
+        stories={interactive}
+        viewAllHref="/explore?type=INTERACTIVE"
+        size="large"
+      />
 
-        <StoryRow
-          title="📺 Trending Now"
-          stories={standard}
-          viewAllHref="/explore?type=STANDARD"
-          size="medium"
-        />
-
-        <section className="mb-8 px-4">
-          <div className="rounded-2xl bg-gradient-to-r from-accent/20 via-accent/10 to-transparent p-5 border border-accent/20">
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-accent/30 p-3">
-                <Film size={24} className="text-accent" />
-              </div>
-              <div>
-                <h3 className="font-bold text-white">
-                  Your Story, Your Choice
-                </h3>
-                <p className="text-sm text-gray-400">
-                  Interactive stories let YOU decide what happens next. Choose
-                  between 2 paths at the end of each episode!
-                </p>
-              </div>
+      {/* Promo card */}
+      <div className="relative mx-4 mb-4 rounded-xl overflow-hidden h-56 cursor-pointer">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/30 via-primary/10 to-transparent" />
+        <div className="absolute inset-0 flex items-center p-6">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkles className="w-6 h-6 text-primary" />
+              <span className="bg-primary text-primary-foreground text-[10px] font-display font-bold px-2 py-0.5 rounded-full">
+                NEW
+              </span>
             </div>
+            <h3 className="font-display font-extrabold text-foreground text-xl mb-2">
+              Your Story, Your Choice
+            </h3>
+            <p className="text-muted-foreground font-body text-sm leading-relaxed max-w-sm">
+              Interactive stories let YOU decide what happens next. Choose
+              between 2 paths at the end of each episode!
+            </p>
           </div>
-        </section>
-
-        <StoryRow
-          title="💕 Romance"
-          stories={romance}
-          viewAllHref="/explore?genre=ROMANCE"
-        />
-
-        <StoryRow
-          title="🔪 Thriller"
-          stories={thriller}
-          viewAllHref="/explore?genre=THRILLER"
-        />
-
-        <StoryRow
-          title="😂 Comedy"
-          stories={comedy}
-          viewAllHref="/explore?genre=COMEDY"
-        />
-
-        <StoryRow
-          title="🎭 Drama"
-          stories={drama}
-          viewAllHref="/explore?genre=DRAMA"
-        />
+        </div>
       </div>
+
+      <StoryRow
+        title="📺 Trending Now"
+        stories={standard}
+        viewAllHref="/explore?type=STANDARD"
+        size="medium"
+      />
+
+      <StoryRow
+        title="💕 Romance"
+        stories={romance}
+        viewAllHref="/explore?genre=ROMANCE"
+      />
+
+      <StoryRow
+        title="🔪 Thriller"
+        stories={thriller}
+        viewAllHref="/explore?genre=THRILLER"
+      />
+
+      <StoryRow
+        title="😂 Comedy"
+        stories={comedy}
+        viewAllHref="/explore?genre=COMEDY"
+      />
+
+      <StoryRow
+        title="🎭 Drama"
+        stories={drama}
+        viewAllHref="/explore?genre=DRAMA"
+      />
     </div>
   );
 }

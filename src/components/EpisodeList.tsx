@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Lock, Check, Sparkles } from "lucide-react";
+import { Play, Lock, Check } from "lucide-react";
 import Link from "next/link";
 
 interface Episode {
@@ -30,113 +30,94 @@ export function EpisodeList({
   onPaywallTrigger,
 }: EpisodeListProps) {
   return (
-    <div className="space-y-2 px-4">
-      <h3 className="mb-3 text-lg font-bold text-white">Episodes</h3>
-      {episodes.map((ep) => {
-        const isCompleted = ep.episodeNumber <= completedEpisodes;
-        const isLocked = ep.episodeNumber > unlockedUpTo;
-        const isCurrent = ep.episodeNumber === completedEpisodes + 1;
+    <div className="px-4">
+      <h3 className="font-display font-bold text-foreground text-lg px-0 mb-3">
+        Episodes
+      </h3>
+      <div className="space-y-2">
+        {episodes.map((ep) => {
+          const isCompleted = ep.episodeNumber <= completedEpisodes;
+          const isLocked = ep.episodeNumber > unlockedUpTo;
+          const isCurrent = ep.episodeNumber === completedEpisodes + 1;
 
-        return (
-          <div key={ep.id}>
-            {isLocked ? (
-              <button
-                onClick={onPaywallTrigger}
-                className="flex w-full items-center gap-3 rounded-xl bg-card-bg p-3 text-left opacity-60 transition-all hover:opacity-80"
-              >
-                <EpisodeContent
-                  ep={ep}
-                  storyType={storyType}
-                  isCompleted={isCompleted}
-                  isCurrent={isCurrent}
-                  isLocked={isLocked}
-                />
-              </button>
-            ) : (
-              <Link
-                href={`/watch/${storyId}/${ep.episodeNumber}`}
-                className={`flex w-full items-center gap-3 rounded-xl bg-card-bg p-3 text-left transition-all hover:bg-card-hover ${
-                  isCurrent ? "ring-1 ring-accent/50" : ""
+          const content = (
+            <>
+              <div
+                className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                  isCompleted
+                    ? "bg-green-500/20"
+                    : isCurrent
+                      ? "bg-primary/20"
+                      : isLocked
+                        ? "bg-secondary"
+                        : "bg-secondary"
                 }`}
               >
-                <EpisodeContent
-                  ep={ep}
-                  storyType={storyType}
-                  isCompleted={isCompleted}
-                  isCurrent={isCurrent}
-                  isLocked={isLocked}
-                />
-              </Link>
-            )}
-          </div>
-        );
-      })}
+                {isCompleted ? (
+                  <Check className="w-5 h-5 text-green-400" />
+                ) : isLocked ? (
+                  <Lock className="w-4 h-4 text-muted-foreground" />
+                ) : (
+                  <Play
+                    className={`w-4 h-4 ${isCurrent ? "text-primary fill-primary" : "text-muted-foreground"}`}
+                  />
+                )}
+              </div>
+
+              <div className="text-left flex-1">
+                <div className="flex gap-2 mb-0.5">
+                  <span className="text-muted-foreground text-[10px] font-body">
+                    EP {ep.episodeNumber}
+                  </span>
+                  {ep.hasChoice && storyType === "INTERACTIVE" && (
+                    <span className="bg-accent text-accent-foreground text-[10px] px-1.5 py-0.5 font-display rounded-full">
+                      CHOICE
+                    </span>
+                  )}
+                  {isCurrent && (
+                    <span className="bg-primary text-primary-foreground text-[10px] px-1.5 py-0.5 font-display rounded-full">
+                      CONTINUE
+                    </span>
+                  )}
+                </div>
+                <h4 className="font-display font-semibold text-foreground text-sm">
+                  {ep.title}
+                </h4>
+              </div>
+
+              <span className="text-muted-foreground text-xs font-body">
+                ~1 min
+              </span>
+            </>
+          );
+
+          if (isLocked) {
+            return (
+              <button
+                key={ep.id}
+                onClick={onPaywallTrigger}
+                className="w-full flex items-center gap-3 p-3 rounded-lg transition-colors bg-secondary/50 opacity-70"
+              >
+                {content}
+              </button>
+            );
+          }
+
+          return (
+            <Link
+              key={ep.id}
+              href={`/watch/${storyId}/${ep.episodeNumber}`}
+              className={`w-full flex items-center gap-3 p-3 rounded-lg transition-colors ${
+                isCurrent
+                  ? "bg-primary/10 border border-primary/30"
+                  : "bg-secondary hover:bg-muted"
+              }`}
+            >
+              {content}
+            </Link>
+          );
+        })}
+      </div>
     </div>
-  );
-}
-
-function EpisodeContent({
-  ep,
-  storyType,
-  isCompleted,
-  isCurrent,
-  isLocked,
-}: {
-  ep: Episode;
-  storyType: string;
-  isCompleted: boolean;
-  isCurrent: boolean;
-  isLocked: boolean;
-}) {
-  return (
-    <>
-      <div
-        className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg ${
-          isCompleted
-            ? "bg-green-600/20"
-            : isCurrent
-              ? "bg-accent/20"
-              : isLocked
-                ? "bg-gray-600/20"
-                : "bg-card-hover"
-        }`}
-      >
-        {isCompleted ? (
-          <Check size={20} className="text-green-400" />
-        ) : isLocked ? (
-          <Lock size={18} className="text-gray-500" />
-        ) : (
-          <Play
-            size={18}
-            className={isCurrent ? "text-accent" : "text-gray-400"}
-            fill={isCurrent ? "currentColor" : "none"}
-          />
-        )}
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-muted">
-            EP {ep.episodeNumber}
-          </span>
-          {ep.hasChoice && storyType === "INTERACTIVE" && (
-            <span className="flex items-center gap-0.5 rounded-full bg-accent/20 px-1.5 py-0.5 text-[9px] font-bold text-accent">
-              <Sparkles size={8} />
-              CHOICE
-            </span>
-          )}
-          {isCurrent && (
-            <span className="rounded-full bg-accent/20 px-1.5 py-0.5 text-[9px] font-bold text-accent">
-              CONTINUE
-            </span>
-          )}
-        </div>
-        <h4 className="text-sm font-semibold text-white truncate">
-          {ep.title}
-        </h4>
-      </div>
-
-      <div className="text-xs text-muted">~1 min</div>
-    </>
   );
 }

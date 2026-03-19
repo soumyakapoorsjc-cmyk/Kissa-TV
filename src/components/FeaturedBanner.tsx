@@ -20,13 +20,6 @@ interface FeaturedBannerProps {
   stories: FeaturedStory[];
 }
 
-const genreLabels: Record<string, string> = {
-  ROMANCE: "Romance",
-  THRILLER: "Thriller",
-  COMEDY: "Comedy",
-  DRAMA: "Drama",
-};
-
 export function FeaturedBanner({ stories }: FeaturedBannerProps) {
   const [current, setCurrent] = useState(0);
 
@@ -43,49 +36,51 @@ export function FeaturedBanner({ stories }: FeaturedBannerProps) {
   const story = stories[current];
 
   return (
-    <div className="relative h-[70vh] max-h-[500px] w-full overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{
-          backgroundImage: `url(${story.bannerImage || story.coverImage})`,
-          backgroundColor: "#1a1a1a",
-        }}
+    <div className="relative h-[50vh] overflow-hidden">
+      <img
+        src={story.bannerImage || story.coverImage}
+        alt={story.title}
+        className="w-full h-full object-cover transition-all duration-700"
       />
-      <div className="gradient-overlay absolute inset-0" />
-      <div className="gradient-left absolute inset-0" />
 
-      <div className="absolute bottom-0 left-0 right-0 p-6">
-        <div className="flex items-center gap-2 mb-3">
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+
+      <div className="absolute bottom-0 left-0 right-0 p-4 pb-8 z-30">
+        <div className="flex gap-2 mb-2">
           {story.type === "INTERACTIVE" && (
-            <span className="pulse-glow flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-bold text-white">
-              <Sparkles size={12} />
+            <span className="bg-primary text-primary-foreground text-[10px] font-display font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+              <Sparkles className="w-3 h-3" />
               INTERACTIVE
             </span>
           )}
-          <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-            {genreLabels[story.genre] || story.genre}
-          </span>
-          <span className="text-sm text-gray-300">
-            ⭐ {story.rating.toFixed(1)}
+          <span className="bg-secondary text-secondary-foreground font-display text-xs capitalize rounded-full px-2 py-0.5">
+            {story.genre.toLowerCase()}
           </span>
         </div>
 
-        <h1 className="mb-2 text-3xl font-extrabold text-white md:text-4xl">
+        <h1 className="font-display font-extrabold text-foreground text-3xl mb-1">
           {story.title}
         </h1>
-        <p className="mb-4 max-w-lg text-sm text-gray-300 line-clamp-2">
+
+        <p className="text-muted-foreground font-body text-sm leading-relaxed mb-4 max-w-lg line-clamp-2">
           {story.description}
         </p>
 
         <div className="flex items-center gap-3">
           <Link
             href={`/story/${story.id}`}
-            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-white transition-all hover:bg-accent-light hover:shadow-lg hover:shadow-accent/30"
+            className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-base flex items-center justify-center gap-2 animate-pulse-glow max-w-xs"
           >
-            <Play size={18} fill="white" />
+            <Play className="w-5 h-5 fill-primary-foreground" />
             Watch Now
           </Link>
-          <span className="text-sm text-gray-400">
+        </div>
+
+        <div className="flex items-center gap-3 mt-2">
+          <span className="text-muted-foreground text-sm font-body flex items-center gap-1">
+            ⭐ {story.rating.toFixed(1)}
+          </span>
+          <span className="text-muted-foreground text-sm font-body">
             {story.totalEpisodes} Episodes
           </span>
         </div>
@@ -95,32 +90,28 @@ export function FeaturedBanner({ stories }: FeaturedBannerProps) {
         <>
           <button
             onClick={() =>
-              setCurrent(
-                (c) => (c - 1 + stories.length) % stories.length
-              )
+              setCurrent((c) => (c - 1 + stories.length) % stories.length)
             }
-            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+            className="absolute left-3 top-1/2 -translate-y-1/2 p-2 glass-effect rounded-full"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft className="w-5 h-5 text-foreground" />
           </button>
           <button
-            onClick={() =>
-              setCurrent((c) => (c + 1) % stories.length)
-            }
-            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+            onClick={() => setCurrent((c) => (c + 1) % stories.length)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-2 glass-effect rounded-full"
           >
-            <ChevronRight size={20} />
+            <ChevronRight className="w-5 h-5 text-foreground" />
           </button>
 
-          <div className="absolute bottom-4 right-6 flex gap-1.5">
+          <div className="absolute bottom-3 right-4 flex gap-1.5 z-40">
             {stories.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
                 className={`h-1.5 rounded-full transition-all ${
                   i === current
-                    ? "w-6 bg-accent"
-                    : "w-1.5 bg-white/40 hover:bg-white/60"
+                    ? "w-6 bg-primary"
+                    : "w-1.5 bg-foreground/30 hover:bg-foreground/50"
                 }`}
               />
             ))}

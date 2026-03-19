@@ -186,36 +186,22 @@ export function EpisodePlayer({
     );
   }
 
-  const genreGradients: Record<string, string> = {
-    ROMANCE:
-      "linear-gradient(135deg, #1a0a10 0%, #2d1020 30%, #1a0a10 60%, #0a0a0a 100%)",
-    THRILLER:
-      "linear-gradient(135deg, #0a0a1a 0%, #1a1030 30%, #0a0a1a 60%, #0a0a0a 100%)",
-    COMEDY:
-      "linear-gradient(135deg, #1a1500 0%, #2d2510 30%, #1a1500 60%, #0a0a0a 100%)",
-    DRAMA:
-      "linear-gradient(135deg, #0a101a 0%, #102030 30%, #0a101a 60%, #0a0a0a 100%)",
-  };
-
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col bg-black"
+      className="fixed inset-0 bg-background z-50 flex flex-col"
       onClick={handleScreenTap}
     >
-      {/* Visual representation of the "video" clip */}
-      <div
-        className="flex-1 relative flex items-center justify-center"
-        style={{
-          background: genreGradients.ROMANCE,
-        }}
-      >
+      {/* 9:16 video area */}
+      <div className="flex-1 relative flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 via-background to-secondary/30" />
+
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center px-8">
-            <div className="mb-4 text-6xl opacity-30">🎬</div>
-            <p className="text-lg font-medium text-white/70">
+            <div className="mb-4 text-6xl opacity-20">🎬</div>
+            <p className="font-display font-bold text-foreground text-lg">
               {episodeTitle}
             </p>
-            <p className="text-sm text-white/40 mt-1">
+            <p className="text-muted-foreground font-body text-sm mt-1">
               Clip {currentClipIndex + 1} of {totalClips}
             </p>
           </div>
@@ -223,18 +209,18 @@ export function EpisodePlayer({
       </div>
 
       {/* Clip progress bars */}
-      <div className="absolute top-0 left-0 right-0 z-10 flex gap-1 px-2 pt-2">
+      <div className="absolute top-0 left-0 right-0 z-20 flex gap-0.5 px-2 pt-2">
         {sortedClips.map((_, idx) => (
           <div
             key={idx}
-            className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/20"
+            className="flex-1 h-0.5 rounded-full bg-foreground/20 overflow-hidden"
           >
             <div
-              className={`h-full rounded-full transition-all ${
+              className={`h-full rounded-full transition-all duration-100 ${
                 idx < currentClipIndex
-                  ? "w-full bg-white"
+                  ? "w-full bg-foreground/80"
                   : idx === currentClipIndex
-                    ? "bg-accent"
+                    ? "bg-primary"
                     : "w-0"
               }`}
               style={
@@ -247,7 +233,7 @@ export function EpisodePlayer({
 
       {/* Top controls */}
       <div
-        className={`absolute top-4 left-0 right-0 z-10 flex items-center justify-between px-4 pt-2 transition-opacity duration-300 ${
+        className={`absolute top-4 left-0 right-0 z-20 flex items-center justify-between px-4 pt-2 transition-opacity duration-300 ${
           showControls ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -256,15 +242,15 @@ export function EpisodePlayer({
             e.stopPropagation();
             router.push(`/story/${storyId}`);
           }}
-          className="rounded-full bg-black/50 p-2 backdrop-blur-sm"
+          className="p-2 glass-effect rounded-full"
         >
-          <ArrowLeft size={20} className="text-white" />
+          <ArrowLeft className="w-5 h-5 text-foreground" />
         </button>
         <div className="text-center">
-          <p className="text-xs text-gray-400 truncate max-w-[200px]">
+          <p className="text-muted-foreground text-xs font-body truncate max-w-[200px]">
             {storyTitle}
           </p>
-          <p className="text-sm font-bold text-white">
+          <p className="font-display font-bold text-foreground text-sm">
             Ep {episodeNumber} · {episodeTitle}
           </p>
         </div>
@@ -273,19 +259,19 @@ export function EpisodePlayer({
             e.stopPropagation();
             setIsMuted(!isMuted);
           }}
-          className="rounded-full bg-black/50 p-2 backdrop-blur-sm"
+          className="p-2 glass-effect rounded-full"
         >
           {isMuted ? (
-            <VolumeX size={20} className="text-white" />
+            <VolumeX className="w-5 h-5 text-foreground" />
           ) : (
-            <Volume2 size={20} className="text-white" />
+            <Volume2 className="w-5 h-5 text-foreground" />
           )}
         </button>
       </div>
 
       {/* Bottom controls */}
       <div
-        className={`absolute bottom-0 left-0 right-0 z-10 p-4 transition-opacity duration-300 ${
+        className={`absolute bottom-0 left-0 right-0 z-20 p-4 pb-8 transition-opacity duration-300 ${
           showControls ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -295,12 +281,12 @@ export function EpisodePlayer({
               e.stopPropagation();
               setIsPlaying(!isPlaying);
             }}
-            className="rounded-full bg-white/20 p-3 backdrop-blur-sm transition-all hover:bg-white/30"
+            className="w-16 h-16 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm transition-all hover:bg-background/70"
           >
             {isPlaying ? (
-              <Pause size={24} className="text-white" fill="white" />
+              <Pause className="w-8 h-8 text-foreground fill-foreground" />
             ) : (
-              <Play size={24} className="text-white ml-0.5" fill="white" />
+              <Play className="w-8 h-8 text-foreground fill-foreground ml-1" />
             )}
           </button>
           <button
@@ -308,13 +294,13 @@ export function EpisodePlayer({
               e.stopPropagation();
               goToNextClip();
             }}
-            className="rounded-full bg-white/20 p-3 backdrop-blur-sm transition-all hover:bg-white/30"
+            className="p-3 glass-effect rounded-full transition-all hover:bg-background/50"
           >
-            <SkipForward size={24} className="text-white" />
+            <SkipForward className="w-5 h-5 text-foreground" />
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs text-gray-400">
+        <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground font-body">
           <span>
             Ep {episodeNumber}/{totalEpisodes}
           </span>
