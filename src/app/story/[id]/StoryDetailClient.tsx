@@ -184,8 +184,7 @@ export function StoryDetailClient({
           <div className="mb-4 rounded-xl bg-primary/10 border border-primary/20 p-3">
             <p className="text-accent text-xs font-body">
               🎮 Interactive Story — Make choices at the end of each episode.
-              Your decisions shape the story! Each episode has ~10 clips of ~6
-              seconds each.
+              Your decisions shape the story!
             </p>
           </div>
         )}

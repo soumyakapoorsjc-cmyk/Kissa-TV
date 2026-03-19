@@ -58,7 +58,7 @@ export function EpisodePlayer({
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [showChoice, setShowChoice] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [segmentProgress, setSegmentProgress] = useState(0);
   const [showControls, setShowControls] = useState(true);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const controlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -76,10 +76,13 @@ export function EpisodePlayer({
   const currentClip = sortedClips[currentClipIndex];
   const totalClips = sortedClips.length;
 
-  const goToNextClip = useCallback(() => {
+  const overallProgress =
+    ((currentClipIndex + segmentProgress / 100) / totalClips) * 100;
+
+  const advancePlayback = useCallback(() => {
     if (currentClipIndex < totalClips - 1) {
       setCurrentClipIndex((prev) => prev + 1);
-      setProgress(0);
+      setSegmentProgress(0);
     } else {
       if (choice && storyType === "INTERACTIVE") {
         setIsPlaying(false);
@@ -116,24 +119,24 @@ export function EpisodePlayer({
   useEffect(() => {
     if (!isPlaying || showChoice) return;
 
-    const clipDuration = currentClip?.duration || 6;
+    const duration = currentClip?.duration || 6;
     const intervalMs = 50;
-    const totalSteps = (clipDuration * 1000) / intervalMs;
+    const totalSteps = (duration * 1000) / intervalMs;
     let step = 0;
 
     timerRef.current = setInterval(() => {
       step++;
-      setProgress((step / totalSteps) * 100);
+      setSegmentProgress((step / totalSteps) * 100);
       if (step >= totalSteps) {
         if (timerRef.current) clearInterval(timerRef.current);
-        goToNextClip();
+        advancePlayback();
       }
     }, intervalMs);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [currentClipIndex, isPlaying, showChoice, currentClip, goToNextClip]);
+  }, [currentClipIndex, isPlaying, showChoice, currentClip, advancePlayback]);
 
   const handleScreenTap = useCallback(() => {
     setShowControls(true);
@@ -191,7 +194,7 @@ export function EpisodePlayer({
       className="fixed inset-0 bg-background z-50 flex flex-col"
       onClick={handleScreenTap}
     >
-      {/* 9:16 video area */}
+      {/* Video area */}
       <div className="flex-1 relative flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/50 via-background to-secondary/30" />
 
@@ -202,33 +205,20 @@ export function EpisodePlayer({
               {episodeTitle}
             </p>
             <p className="text-muted-foreground font-body text-sm mt-1">
-              Clip {currentClipIndex + 1} of {totalClips}
+              Episode {episodeNumber} of {totalEpisodes}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Clip progress bars */}
-      <div className="absolute top-0 left-0 right-0 z-20 flex gap-0.5 px-2 pt-2">
-        {sortedClips.map((_, idx) => (
+      {/* Episode progress bar */}
+      <div className="absolute top-0 left-0 right-0 z-20 px-2 pt-2">
+        <div className="w-full h-1 rounded-full bg-foreground/20 overflow-hidden">
           <div
-            key={idx}
-            className="flex-1 h-0.5 rounded-full bg-foreground/20 overflow-hidden"
-          >
-            <div
-              className={`h-full rounded-full transition-all duration-100 ${
-                idx < currentClipIndex
-                  ? "w-full bg-foreground/80"
-                  : idx === currentClipIndex
-                    ? "bg-primary"
-                    : "w-0"
-              }`}
-              style={
-                idx === currentClipIndex ? { width: `${progress}%` } : undefined
-              }
-            />
-          </div>
-        ))}
+            className="h-full bg-primary rounded-full transition-all duration-100"
+            style={{ width: `${overallProgress}%` }}
+          />
+        </div>
       </div>
 
       {/* Top controls */}
@@ -292,7 +282,7 @@ export function EpisodePlayer({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              goToNextClip();
+              advancePlayback();
             }}
             className="p-3 glass-effect rounded-full transition-all hover:bg-background/50"
           >
@@ -300,13 +290,8 @@ export function EpisodePlayer({
           </button>
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground font-body">
-          <span>
-            Ep {episodeNumber}/{totalEpisodes}
-          </span>
-          <span>
-            Clip {currentClipIndex + 1}/{totalClips}
-          </span>
+        <div className="mt-4 text-center text-xs text-muted-foreground font-body">
+          Episode {episodeNumber} of {totalEpisodes}
         </div>
       </div>
     </div>
